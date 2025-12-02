@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Calculator colors -->
+    <color name="calculator_display_bg">#2196F3</color>
+    <color name="calculator_display_text">#FFFFFF</color>
+    <color name="button_number_bg">#757575</color>
+    <color name="button_operator_bg">#42A5F5</color>
+    <color name="button_clear_bg">#FF5252</color>
+    <color name="button_delete_bg">#FFA726</color>
+    <color name="button_percent_bg">#66BB6A</color>
+    <color name="button_equals_bg">#4CAF50</color>
+    <color name="button_text">#FFFFFF</color>
+
+    <!-- Profile colors - HARUS ADA INI -->
+    <color name="colorPrimary">#00B4D8</color>
+    <color name="colorSurface">#E0F7FA</color>
+    <color name="colorOnSurface">#1E3A8A</color>
+    <color name="colorOnSurfaceVariant">#0369A1</color>
+    <color name="colorBackground">#ECEFF1</color>
+</resources>

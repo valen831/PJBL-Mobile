@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calculator_display_bg">#1565C0</color>
+    <color name="calculator_display_text">#E3F2FD</color>
+    <color name="button_number_bg">#424242</color>
+    <color name="button_operator_bg">#1976D2</color>
+    <color name="button_clear_bg">#C62828</color>
+    <color name="button_delete_bg">#EF6C00</color>
+    <color name="button_percent_bg">#388E3C</color>
+    <color name="button_equals_bg">#2E7D32</color>
+    <color name="button_text">#E0E0E0</color>
+
+    <!-- Tambahan untuk Profile -->
+    <color name="colorPrimary">#4FC3F7</color>
+    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorOnSurface">#E0E0E0</color>
+    <color name="colorOnSurfaceVariant">#B0BEC5</color>
+    <color name="colorBackground">#121212</color>
+</resources>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <!-- Display Area - Lebih kecil di landscape -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginEnd="8dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/calculator_display_bg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:gravity="end|bottom">
+
+            <TextView
+                android:id="@+id/tvExpression"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="16sp"
+                android:textColor="@color/calculator_display_text"
+                android:gravity="end"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/calculator_display_text"
+                android:gravity="end"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Button Grid - Lebih besar di landscape -->
+    <GridLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:alignmentMode="alignBounds"
+        android:columnOrderPreserved="false">
+
+        <!-- Sama seperti portrait, semua button dengan resource color -->
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="0"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="2dp"
+            android:text="C"
+            android:textSize="18sp"
+            android:backgroundTint="@color/button_clear_bg"
+            android:textColor="@color/button_text"/>
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="1"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="2dp"
+            android:text="DEL"
+            android:textSize="16sp"
+            android:backgroundTint="@color/button_delete_bg"
+            android:textColor="@color/button_text"/>
+
+        <Button
+            android:id="@+id/btnPercent"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="2"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="2dp"
+            android:text="%"
+            android:textSize="18sp"
+            android:backgroundTint="@color/button_percent_bg"
+            android:textColor="@color/button_text"/>
+
+        <Button
+            android:id="@+id/btnDivide"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="3"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:layout_margin="2dp"
+            android:text="÷"
+            android:textSize="18sp"
+            android:backgroundTint="@color/button_operator_bg"
+            android:textColor="@color/button_text"/>
+
+        <!-- Row 2-5: Copy pattern yang sama dengan textSize lebih kecil (18sp untuk angka) -->
+        <!-- Saya singkat untuk menghemat space, pattern nya sama -->
+
+        <Button android:id="@+id/btn7" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="1" android:layout_column="0" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="7" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn8" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="1" android:layout_column="1" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="8" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn9" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="1" android:layout_column="2" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="9" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btnMultiply" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="1" android:layout_column="3" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="×" android:textSize="18sp" android:backgroundTint="@color/button_operator_bg" android:textColor="@color/button_text"/>
+
+        <Button android:id="@+id/btn4" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="2" android:layout_column="0" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="4" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn5" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="2" android:layout_column="1" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="5" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn6" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="2" android:layout_column="2" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="6" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btnMinus" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="2" android:layout_column="3" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="-" android:textSize="18sp" android:backgroundTint="@color/button_operator_bg" android:textColor="@color/button_text"/>
+
+        <Button android:id="@+id/btn1" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="3" android:layout_column="0" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="1" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn2" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="3" android:layout_column="1" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="2" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn3" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="3" android:layout_column="2" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="3" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btnPlus" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="3" android:layout_column="3" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="+" android:textSize="18sp" android:backgroundTint="@color/button_operator_bg" android:textColor="@color/button_text"/>
+
+        <Button android:id="@+id/btnDot" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="4" android:layout_column="0" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="." android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btn0" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="4" android:layout_column="1" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_margin="2dp" android:text="0" android:textSize="18sp" android:backgroundTint="@color/button_number_bg" android:textColor="@color/button_text"/>
+        <Button android:id="@+id/btnEquals" android:layout_width="0dp" android:layout_height="0dp" android:layout_row="4" android:layout_column="2" android:layout_columnSpan="2" android:layout_rowWeight="1" android:layout_columnWeight="2" android:layout_margin="2dp" android:text="=" android:textSize="18sp" android:backgroundTint="@color/button_equals_bg" android:textColor="@color/button_text"/>
+
+    </GridLayout>
+
+</LinearLayout>
