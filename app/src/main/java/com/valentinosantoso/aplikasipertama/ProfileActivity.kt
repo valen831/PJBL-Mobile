@@ -21,7 +21,7 @@ class ProfileActivity : AppCompatActivity() {
         // Set data
         tvName.text = "Valentino Santoso"
         tvTitle.text = "SISWA SMKN 6 SURAKARTA"
-        tvDescription.text = "Saya adalah seorang siswa di SMKN 6 Surakarta dan mengambil jurusan PPLG dan sekarang adalah tahun ke-2 di sekolah ini."
+        tvDescription.text = "Saya adalah seorang siswa di SMKN 6 Surakarta dan mengambil jurusan PPLG."
         tvEmail.text = "valentinosantoso275@gmail.com"
         tvPhone.text = "No : +62-897-4467-878"
         tvInstagram.text = "Instagram : @saya_gavut"

@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:id="@+id/linear">
 
-        <!-- Header Landscape - Horizontal -->
+        <!-- Header Landscape -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,31 +21,22 @@
             android:layout_marginBottom="16dp">
 
             <ImageView
-                android:layout_width="80dp"
-                android:layout_height="80dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
                 android:src="@drawable/v"
                 android:contentDescription="V Logo"
-                android:layout_marginEnd="16dp" />
+                android:layout_marginEnd="12dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Valen Project"
-                android:textSize="24sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="?android:attr/textColorPrimary" />
         </LinearLayout>
 
-        <!-- Menu 1 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Menu 1"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="?android:attr/textColorSecondary"
-            android:layout_marginBottom="8dp" />
-
+        <!-- Baris Pertama - 3 Menu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="100dp"
@@ -86,7 +77,8 @@
                 android:padding="6dp"
                 android:background="@drawable/hijau"
                 android:id="@+id/Transaksi"
-                android:layout_marginStart="4dp">
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp">
                 <ImageView
                     android:layout_width="50dp"
                     android:layout_height="50dp"
@@ -100,24 +92,6 @@
                     android:textColor="@android:color/white"
                     android:layout_marginTop="4dp" />
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- Menu 2 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Menu 2"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="?android:attr/textColorSecondary"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:orientation="horizontal"
-            android:padding="4dp"
-            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -128,7 +102,7 @@
                 android:padding="6dp"
                 android:background="@drawable/ungu"
                 android:id="@+id/Kalkulator"
-                android:layout_marginEnd="4dp">
+                android:layout_marginStart="4dp">
                 <ImageView
                     android:layout_width="50dp"
                     android:layout_height="50dp"
@@ -142,6 +116,14 @@
                     android:textColor="@android:color/white"
                     android:layout_marginTop="4dp" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Baris Kedua - 3 Menu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:orientation="horizontal"
+            android:padding="4dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -152,7 +134,7 @@
                 android:padding="6dp"
                 android:background="@drawable/yellow"
                 android:id="@+id/KonversiSuhu"
-                android:layout_marginStart="4dp">
+                android:layout_marginEnd="4dp">
                 <ImageView
                     android:layout_width="50dp"
                     android:layout_height="50dp"
@@ -166,23 +148,6 @@
                     android:textSize="12sp"
                     android:textColor="@android:color/white" />
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- Menu 3 -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Menu 3"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="?android:attr/textColorSecondary"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:orientation="horizontal"
-            android:padding="4dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -193,6 +158,7 @@
                 android:padding="6dp"
                 android:background="@drawable/oren"
                 android:id="@+id/Profile"
+                android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp">
                 <ImageView
                     android:layout_width="50dp"

@@ -90,12 +90,19 @@ class KalkulatorActivity : AppCompatActivity() {
     private fun onOperatorClick(op: String) {
         if (currentNumber.isNotEmpty()) {
             if (operator.isNotEmpty()) {
+                // Hitung hasil sebelumnya jika ada operator yang pending
                 onEqualsClick()
             }
+
+            // Simpan angka pertama sebagai Double, bukan string terformat
             firstNumber = currentNumber.toDoubleOrNull() ?: 0.0
             operator = op
             tvExpression.text = "${formatNumber(firstNumber)} $operator"
             isNewOperation = true
+        } else if (operator.isNotEmpty()) {
+            // Jika user mengganti operator tanpa memasukkan angka baru
+            operator = op
+            tvExpression.text = "${formatNumber(firstNumber)} $operator"
         }
     }
 
@@ -103,8 +110,10 @@ class KalkulatorActivity : AppCompatActivity() {
         if (currentNumber.isNotEmpty()) {
             val number = currentNumber.toDoubleOrNull() ?: 0.0
             val result = number / 100
-            currentNumber = formatNumber(result)
-            tvResult.text = currentNumber
+
+            // Simpan sebagai raw number, bukan string terformat
+            currentNumber = result.toString()
+            tvResult.text = formatNumber(result)
         }
     }
 
@@ -116,7 +125,9 @@ class KalkulatorActivity : AppCompatActivity() {
             if (result != null) {
                 tvExpression.text = "${formatNumber(firstNumber)} $operator ${formatNumber(secondNumber)} ="
                 tvResult.text = formatNumber(result)
-                currentNumber = formatNumber(result)
+
+                // PERBAIKAN UTAMA: Simpan sebagai raw number untuk perhitungan berikutnya
+                currentNumber = result.toString()
                 firstNumber = result
                 operator = ""
                 isNewOperation = true
@@ -158,20 +169,30 @@ class KalkulatorActivity : AppCompatActivity() {
     private fun onDeleteClick() {
         if (currentNumber.isNotEmpty()) {
             currentNumber = currentNumber.dropLast(1)
-            if (currentNumber.isEmpty()) {
-                tvResult.text = "0"
+            updateDisplay()
+        }
+    }
+
+    private fun updateDisplay() {
+        if (currentNumber.isEmpty()) {
+            tvResult.text = "0"
+        } else {
+            // Coba parse dan format untuk tampilan yang lebih baik
+            val num = currentNumber.toDoubleOrNull()
+            tvResult.text = if (num != null) {
+                formatNumber(num)
             } else {
-                tvResult.text = currentNumber
+                currentNumber
             }
         }
     }
 
-    // Fungsi yang hilang - ditambahkan di sini
-    private fun updateDisplay() {
-        tvResult.text = if (currentNumber.isEmpty()) "0" else currentNumber
-    }
-
     private fun formatNumber(number: Double): String {
-        return decimalFormat.format(number)
+        // Hilangkan trailing zeros dan decimal point jika tidak perlu
+        return if (number % 1.0 == 0.0) {
+            number.toLong().toString()
+        } else {
+            decimalFormat.format(number)
+        }
     }
 }

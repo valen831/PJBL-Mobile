@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 
 class CardActivity : AppCompatActivity() {
 
-    // Deklarasi variabel - disesuaikan dengan nama baru
+    // Deklarasi variabel
     private lateinit var cardForms: LinearLayout
     private lateinit var cardTransaksi: LinearLayout
     private lateinit var cardKalkulator: LinearLayout
@@ -22,7 +22,19 @@ class CardActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.cardactivity)
+        loadLayout()
+    }
+
+    // TAMBAHKAN METHOD INI - untuk handle perubahan orientasi
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // Reload layout saat orientasi berubah
+        loadLayout()
+    }
+
+    // METHOD BARU - untuk load layout dan setup
+    private fun loadLayout() {
+        setContentView(R.layout.activity_card)
 
         // WindowInsets listener
         findViewById<View?>(R.id.linear)?.let { view ->
@@ -37,16 +49,7 @@ class CardActivity : AppCompatActivity() {
         setupListeners()
     }
 
-    // TAMBAHAN: Override untuk handle rotasi layar
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        // Re-initialize setelah rotasi
-        init()
-        setupListeners()
-    }
-
     private fun init() {
-        // ID tetap sesuai XML, tapi variabel menggunakan nama baru
         cardForms = findViewById(R.id.Forms)
         cardTransaksi = findViewById(R.id.Transaksi)
         cardKalkulator = findViewById(R.id.Kalkulator)
@@ -79,7 +82,6 @@ class CardActivity : AppCompatActivity() {
         cardProfile.setOnClickListener {
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
-
         }
 
         cardExit.setOnClickListener {
